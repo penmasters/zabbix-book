@@ -9,3 +9,6 @@ libcairo.2.dylib
 .cache/
 mkdocs_spellcheck/
 mkdocs_spellcheck-1.1.0.dist-info/
+epub/build/The-Zabbix-Book-8.0.epub
+epub/cache/
+epub/build/images/
