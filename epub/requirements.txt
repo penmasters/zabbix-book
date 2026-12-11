@@ -1,2 +1,0 @@
-PyYAML>=6.0,<7
-Markdown>=3.5,<4
