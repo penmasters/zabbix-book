@@ -24,9 +24,9 @@ Let's get started
 Since Zabbix 7 the user interface after logging in is a bit changed. Our menu on
 the left side of the screen has a small overhaul. Let's dive into it.
 When we log in to our Zabbix setup the first time with our Admin user we see a page
-like this where we have our `main window` in <font color='green'>green</font>,
+like this where we have our `main window` in <span style="color: green">green</span>,
 our `main menu` marked in
-<font color='red'>red</font> and our `links` marked in <font color='gold'>yellow</font>.
+<span style="color: red">red</span> and our `links` marked in <span style="color: gold">yellow</span>.
 
 ![Overview](ch02.1-frontend-overview.png){ align=center }
 
@@ -161,8 +161,6 @@ widget provides a real-time overview of the operational status of the Zabbix dep
 We will now examine the individual data points presented within this panel, as their
 interpretation is crucial for system comprehension.
 
-</br>
-
 ![System Information](ch02.9-system-information.png){ align=center }
 
 _2.9 System Information_
@@ -215,9 +213,9 @@ with 3 different levels of users we have the regular `users`, `Zabbix Admin` and
 
 _2.10 Main menu sections_
 
-- A `Zabbix User` will only see the <font color='red'>red</font> part of our
+- A `Zabbix User` will only see the <span style="color: red">red</span> part of our
   `main menu` and will only be able to see our collected data.
-- A `Zabbix Admin` will see the red part and the <font color='gold'>yellow</font>
+- A `Zabbix Admin` will see the red part and the <span style="color: gold">yellow</span>
   part of the `main menu` and is able to change our configuration.
 - A `Zabbix Super Admin` will see the complete `main menu` and so is able
   to change the configuration and all the global settings.
