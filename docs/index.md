@@ -15,6 +15,27 @@ us to further expand and enhance the resources and support we offer. This is mor
 than just a book; it's a testament to the power of shared knowledge and a commitment
 to fostering a thriving Zabbix community.
 
+## Get The Zabbix Book: 8.0 LTS
+
+*The Zabbix Book: 8.0 LTS* is available as a paperback on Amazon.
+
+![The Zabbix Book: 8.0 LTS](book-amazon.png)
+
+* [Amazon.com](https://www.amazon.com/dp/9083826503)
+* [Amazon.ca](https://www.amazon.ca/dp/9083826503)
+* [Amazon.co.jp](https://www.amazon.co.jp/dp/9083826503)
+* [Amazon.co.uk](https://www.amazon.co.uk/dp/9083826503)
+* [Amazon.com.au](https://www.amazon.com.au/dp/9083826503)
+* [Amazon.com.be](https://www.amazon.com.be/dp/9083826503)
+* [Amazon.de](https://www.amazon.de/dp/9083826503)
+* [Amazon.es](https://www.amazon.es/dp/9083826503)
+* [Amazon.fr](https://www.amazon.fr/dp/9083826503)
+* [Amazon.ie](https://www.amazon.ie/dp/9083826503)
+* [Amazon.it](https://www.amazon.it/dp/9083826503)
+* [Amazon.nl](https://www.amazon.nl/dp/9083826503)
+* [Amazon.pl](https://www.amazon.pl/dp/9083826503)
+* [Amazon.se](https://www.amazon.se/dp/9083826503)
+
 ## Licence
 
 Please note: The English version is the primary source document.
