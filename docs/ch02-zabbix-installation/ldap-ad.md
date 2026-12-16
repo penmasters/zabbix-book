@@ -113,7 +113,7 @@ Users `user1` and `user2` is a member of `zabbix-admins` LDAP group. User
       --link openldap-server:ldap-host --env PHPLDAPADMIN_LDAP_HOSTS=ldap-host\
       --detach osixia/phpldapadmin:0.9.0
     ```
-    Now you can access this LDAP server via https://<ip_address>:4443 (or any
+    Now you can access this LDAP server via `https://<ip_address>:4443` (or any
     other port you configure to access this Docker container), click Login,
     enter “cn=admin,dc=example,dc=org” in Login DN field and “password” in
     Password field, click Authenticate. You should see the following structure
