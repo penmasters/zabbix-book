@@ -9,7 +9,7 @@ copyright: Copyright &copy; 2025 Stichting The Monitoring Penmasters
 repo_name: penmasters
 repo_url: https://github.com/penmasters/zabbix-book
 edit_uri: !ENV [ZABBIX_BOOK_EDIT_URI, "edit/main/docs/"]
-docs_dir: !ENV [ZABBIX_BOOK_DOCS_DIR, ".build/docs"]
+docs_dir: !ENV [ZABBIX_BOOK_DOCS_DIR, "docs"]
 
 # Navigation
 nav:
