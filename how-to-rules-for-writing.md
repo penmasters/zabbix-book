@@ -2,13 +2,14 @@
 
 ## Choose the correct branch
 
-- Target `main` for new English content and general development.
-- Target `release/8.0` only for English 8.0 corrections and errata.
+- Target `main` for development of the upcoming 9.0 edition.
 - Target `translation/8.0/<locale>` for 8.0 translation work, where `<locale>`
   matches the translation directory, such as `de`, `fr`, or `pt_BR`. Do not
   change the English source on a translation branch.
 - A translation branch may exist before that language is ready for the website.
   Website publication is controlled separately in `.github/docs-versions.yml`.
+
+The English 8.0 edition is closed to contributions.
 
 Published edition tags are immutable. Never base a pull request on an attempt to
 rewrite or move `v8.0-1`, `v8.0-1-<locale>.1`, or any later publication tag.
@@ -108,18 +109,9 @@ This can be done with :---- as can be seen in next example
 
 ## Adding images
 
-If you like to add images just create a folder under the chapter folder with
-the name of your topic and place the `.png` file in it. Always
-use the following naming convention: `chxx.y-topic-imagename.png`. Where xx is
-the chapter number and y is the number of the image within the chapter.
-
-To reference to your image
-just add the name as below in your document. mkdocs will find
-the image automatically.
-
-`![Example image 33 in chapter 5](ch05.33-image-example){ align=center }`
-
-`_5.33 Example image 33 in chapter 5_`
+See [Adding images to the book](docs/Guidelines.md#adding-images-to-the-book)
+for file naming, relative paths, alt text, screenshot resolution, and examples
+of the shared image classes.
 
 ## Code blocks
 

@@ -51,6 +51,11 @@ When writing or updating documentation, run:
 make serve
 ```
 
+Running `mkdocs serve` or `mkdocs build` directly also reads the current
+Markdown in `docs/`. If you installed MkDocs in a virtual environment,
+activate it first. The versioned site builder sets `ZABBIX_BOOK_DOCS_DIR`
+to `.build/docs` after preparing the source files for each locale.
+
 ## Build and validate the complete selector locally the hard way
 
 ```bash

@@ -63,6 +63,38 @@ img[alt$="><"] {
   float: none !important;
 }
 
+/* Optional image sizes ---------------------------------------------------- */
+
+.md-typeset img.img-xs {
+  --book-image-max-width: 200px;
+}
+
+.md-typeset img.img-small {
+  --book-image-max-width: 400px;
+}
+
+.md-typeset img.img-medium {
+  --book-image-max-width: 640px;
+}
+
+.md-typeset img.img-large {
+  --book-image-max-width: 960px;
+}
+
+.md-typeset img.img-full {
+  --book-image-max-width: 100%;
+}
+
+.md-typeset img.img-xs,
+.md-typeset img.img-small,
+.md-typeset img.img-medium,
+.md-typeset img.img-large,
+.md-typeset img.img-full {
+  width: auto;
+  max-width: min(100%, var(--book-image-max-width));
+  height: auto;
+}
+
 /* Base style for all chips (span or link) */
 .md-typeset .md-tag {
   border-radius: 9999px;
