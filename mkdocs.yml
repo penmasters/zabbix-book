@@ -11,13 +11,151 @@ repo_url: https://github.com/penmasters/zabbix-book
 edit_uri: !ENV [ZABBIX_BOOK_EDIT_URI, "edit/main/docs/"]
 docs_dir: !ENV [ZABBIX_BOOK_DOCS_DIR, "docs"]
 
-# Shared pages; the two book contents are declared in config/books.yml.
+# Navigation: each topic belongs to exactly one book.
 nav:
   - Welcome: index.md
   - Foreword: foreword.md
   - Guidelines: Guidelines.md
   - Book Tags: tags.md
   - Supporters and contributors: Supporters-Contributors.md
+  - Book 1 — Fundamentals:
+      - Overview: fundamentals.md
+      - Getting started:
+          - Initial steps: ch00-getting-started/initial-steps.md
+          - System Requirements: ch00-getting-started/Requirements.md
+          - ch00-getting-started/preparation.md
+      - 'Chapter 01 : Zabbix components and installation':
+          - ch01-zabbix-components/chapter.md
+          - ch01-zabbix-components/architecture.md
+          - Database:
+              - ch01-zabbix-components/database.md
+              - ch01-zabbix-components/mariadb.md
+              - ch01-zabbix-components/postgresql.md
+          - ch01-zabbix-components/zabbix-server.md
+          - ch01-zabbix-components/zabbix-frontend.md
+      - 'Chapter 02 : Zabbix Frontend':
+          - ch02-zabbix-installation/chapter.md
+          - ch02-zabbix-installation/frontend.md
+          - ch02-zabbix-installation/host-groups.md
+          - ch02-zabbix-installation/user-groups.md
+          - ch02-zabbix-installation/user-roles.md
+          - ch02-zabbix-installation/mfa.md
+      - 'Chapter 03 : Proxies':
+          - ch03-zabbix-proxies/proxy-basics.md
+          - ch03-zabbix-proxies/active-passive-proxies.md
+      - 'Chapter 04 : Collecting data':
+          - ch04-zabbix-collecting-data/chapter.md
+          - ch04-zabbix-collecting-data/dataflow.md
+          - ch04-zabbix-collecting-data/hosts.md
+          - ch04-zabbix-collecting-data/simple-checks.md
+          - ch04-zabbix-collecting-data/host-interfaces.md
+          - ch04-zabbix-collecting-data/zabbix-agent-passive.md
+          - ch04-zabbix-collecting-data/zabbix-agent-active.md
+          - ch04-zabbix-collecting-data/snmp-polling.md
+          - ch04-zabbix-collecting-data/snmp-trapping.md
+          - ch04-zabbix-collecting-data/http.md
+          - ch04-zabbix-collecting-data/preprocessing.md
+          - ch04-zabbix-collecting-data/dependent.md
+          - ch04-zabbix-collecting-data/ssh-telnet.md
+          - ch04-zabbix-collecting-data/database-agent.md
+          - ch04-zabbix-collecting-data/zabbix-trapper.md
+          - ch04-zabbix-collecting-data/external-checks.md
+          - ch04-zabbix-collecting-data/calculated.md
+      - 'Chapter 05 : Triggers':
+          - ch05-zabbix-triggers/chapter.md
+          - ch05-zabbix-triggers/triggers.md
+      - 'Chapter 06 : Templates':
+          - ch06-zabbix-templates/chapter.md
+          - ch06-zabbix-templates/templates.md
+      - 'Chapter 07 : Alerting':
+          - ch07-zabbix-alerts/chapter.md
+          - ch07-zabbix-alerts/media-types.md
+          - ch07-zabbix-alerts/actions.md
+      - 'Chapter 08 : LLD':
+          - ch08-zabbix-lld/chapter.md
+      - 'Chapter 09 : Extending Zabbix':
+          - ch09-zabbix-extending/user-parameters.md
+      - 'Chapter 10 : Discovery':
+          - ch10-zabbix-discovery/chapter.md
+          - ch10-zabbix-discovery/network-host-discovery.md
+          - ch10-zabbix-discovery/active-agent-autoregistration.md
+      - 'Chapter 11 : Visualisation':
+          - ch11-zabbix-visualisation/chapter.md
+          - ch11-zabbix-visualisation/graphs.md
+          - ch11-zabbix-visualisation/dashboards.md
+          - ch11-zabbix-visualisation/maps.md
+          - ch11-zabbix-visualisation/built-in-reports.md
+      - 'Chapter 13 : Database storage and security':
+          - SELinux: ch13-advanced-security/selinux-zabbix.md
+          - Securing the frontend: ch13-advanced-security/securing-frontend.md
+          - Securing the Zabbix agent with encryption: ch13-advanced-security/agent-security.md
+          - Partitioning MariaDB: ch13-advanced-security/partitioning-database.md
+          - Partitioning PostgreSQL with TimescaleDB: ch13-advanced-security/partitioning-postgresql-database.md
+      - 'Chapter 14 : Maintenance':
+          - ch14-zabbix-maintenance/chapter.md
+          - Maintenance: ch14-zabbix-maintenance/maintenance.md
+          - Internal health: ch14-zabbix-maintenance/internal-health.md
+          - Backups: ch14-zabbix-maintenance/taking-backups.md
+          - Upgrades: ch14-zabbix-maintenance/upgrades.md
+      - 'Chapter 15 : Windows monitoring':
+          - ch15-windows/chapter.md
+          - Windows: ch15-windows/windows.md
+      - 'Chapter 16 : Real world examples':
+          - Disk health on Windows: ch16-zabbix-real-world-examples/disk-health-windows.md
+      - Subject index: subject-index-fundamentals.md
+  - Book 2 — Advanced:
+      - Overview: advanced.md
+      - 'Chapter 01 : Zabbix components and installation':
+          - HA Setup: ch01-zabbix-components/ha-setup.md
+      - 'Chapter 02 : Zabbix Frontend':
+          - External Authentication:
+              - ch02-zabbix-installation/http.md
+              - ch02-zabbix-installation/ldap-ad.md
+              - ch02-zabbix-installation/saml.md
+      - 'Chapter 03 : Proxies and the Zabbix web service':
+          - ch03-zabbix-proxies/chapter.md
+          - ch03-zabbix-proxies/proxies-as-container.md
+          - ch03-zabbix-proxies/proxy-groups.md
+          - ch03-zabbix-proxies/web-services.md
+      - 'Chapter 04 : Collecting data':
+          - ch04-zabbix-collecting-data/script.md
+          - ch04-zabbix-collecting-data/jmx.md
+          - ch04-zabbix-collecting-data/ipmi.md
+          - ch04-zabbix-collecting-data/database-odbc.md
+          - ch04-zabbix-collecting-data/browser.md
+      - 'Chapter 05 : Triggers':
+          - ch05-zabbix-triggers/advanced-triggers.md
+      - 'Chapter 07 : Alerting':
+          - ch07-zabbix-alerts/scripts.md
+          - ch07-zabbix-alerts/cep.md
+      - 'Chapter 08 : LLD':
+          - Custom LLD: ch08-zabbix-lld/custom.md
+          - Dependent LLD: ch08-zabbix-lld/lld-with-dependent-items.md
+          - SNMP LLD: ch08-zabbix-lld/snmp-lld.md
+          - Nested LLD: ch08-zabbix-lld/nested-lld.md
+      - 'Chapter 09 : Extending Zabbix':
+          - ch09-zabbix-extending/chapter.md
+          - ch09-zabbix-extending/frontend-scripts.md
+          - ch09-zabbix-extending/mcp-server.md
+      - 'Chapter 11 : Visualisation':
+          - ch11-zabbix-visualisation/automated-pdf-reports.md
+      - 'Chapter 12 : Zabbix API':
+          - ch12-zabbix-api/chapter.md
+          - ch12-zabbix-api/API basics.md
+          - ch12-zabbix-api/self-engaging.md
+      - 'Chapter 13 : Database storage and security':
+          - ch13-advanced-security/chapter.md
+          - Storing secrets: ch13-advanced-security/using-vault.md
+          - Storing data in ClickHouse: ch13-advanced-security/storing-data-in-clickhousedb.md
+      - Application observability:
+          - ch04-zabbix-collecting-data/telemetry.md
+      - 'Chapter 15 : Windows monitoring':
+          - Zabbix Agent 2 Config Tips For Windows: ch15-windows/windows-zabbix-agent2-config-tips.md
+      - 'Chapter 16 : Real world examples':
+          - ch16-zabbix-real-world-examples/chapter.md
+          - Filter LLD without JSONPath: ch16-zabbix-real-world-examples/filter-lld-without-jsonpath.md
+          - HTML for the win: ch16-zabbix-real-world-examples/html-for-the-win.md
+      - Subject index: subject-index-advanced.md
 
 hooks:
   - tools/book_hooks.py
@@ -68,6 +206,20 @@ extra_css:
   - stylesheets/books.css
 
 extra:
+  book_edition: X.X LTS
+  books:
+    - id: fundamentals
+      number: 1
+      title: Fundamentals
+      description: Install, configure and operate the core Zabbix platform.
+      landing: fundamentals.md
+      index: subject-index-fundamentals.md
+    - id: advanced
+      number: 2
+      title: Advanced
+      description: Extend Zabbix with advanced collection, automation and architecture.
+      landing: advanced.md
+      index: subject-index-advanced.md
   book_promotion:
     enabled: true
     campaign: zabbix-book-8.0-lts

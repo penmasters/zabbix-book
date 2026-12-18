@@ -25,20 +25,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @event_priority(100)
 def on_config(config):
-    structure = load_books(ROOT)
-    config.extra["book_edition"] = structure["edition"]
+    structure = load_books(ROOT, config=config)
     config.extra["books"] = structure["books"]
     for book in structure["books"]:
         book["full_title"] = book_title(book, structure["edition"])
-        book["label"] = f"Book {book['number']} — {book['title']}"
         book["pages"] = list(nav_pages(book["chapters"]))
         book["url"] = File(book["landing"], "", config.site_dir, config.use_directory_urls).url
         book["print"] = f"print_{book['id']}/"
-        config.nav.append({book["label"]: [
-            {"Overview": book["landing"]},
-            *book["chapters"],
-            {"Subject index": book["index"]},
-        ]})
     return config
 
 

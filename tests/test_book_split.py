@@ -41,7 +41,6 @@ class BookSplitTests(unittest.TestCase):
         for duplicate in (False, True):
             with self.subTest(duplicate=duplicate), tempfile.TemporaryDirectory() as temp:
                 root = Path(temp)
-                (root / "config").mkdir()
                 (root / "docs/ch01-test").mkdir(parents=True)
                 (root / "docs/ch01-test/topic.md").write_text("# Topic\n")
                 data = deepcopy(structure)
@@ -49,9 +48,34 @@ class BookSplitTests(unittest.TestCase):
                 data["books"][1]["chapters"] = ["ch01-test/topic.md"] if duplicate else []
                 if not duplicate:
                     (root / "docs/ch01-test/new.md").write_text("# New\n")
-                (root / "config/books.yml").write_text(yaml.safe_dump(data))
+                config = {"extra": {"book_edition": data["edition"], "books": []}, "nav": []}
+                for book in data["books"]:
+                    chapters = book.pop("chapters")
+                    config["extra"]["books"].append(book)
+                    config["nav"].append({book["label"]: [
+                        {"Overview": book["landing"]}, *chapters,
+                        {"Subject index": book["index"]},
+                    ]})
+                (root / "mkdocs.yml").write_text(yaml.safe_dump(config))
                 with self.assertRaises(ValueError):
                     load_books(root)
+
+    def test_membership_comes_from_mkdocs_navigation(self):
+        from mkdocs.utils.yaml import yaml_load
+
+        with (ROOT / "mkdocs.yml").open() as stream:
+            config = yaml_load(stream)
+        metadata = config["extra"]["books"]
+        self.assertTrue(all("chapters" not in book for book in metadata))
+        groups = {label: items for item in config["nav"] for label, items in item.items()}
+        first = groups["Book 1 — Fundamentals"]
+        second = groups["Book 2 — Advanced"]
+        moved = first.pop(-2)
+        moved_pages = set(nav_pages([moved]))
+        second.insert(-1, moved)
+        books = load_books(config=config)["books"]
+        self.assertFalse(moved_pages & set(nav_pages(books[0]["chapters"])))
+        self.assertTrue(moved_pages <= set(nav_pages(books[1]["chapters"])))
 
     def test_titles_follow_edition_setting(self):
         book = load_books()["books"][0]
