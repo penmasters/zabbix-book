@@ -1,0 +1,22 @@
+<dialog id="book-promotion" class="book-promotion" lang="en"
+        aria-labelledby="book-promotion-title" aria-describedby="book-promotion-description"
+        data-campaign="{{ promotion.campaign | e }}" data-delay-seconds="{{ promotion.delay_seconds | e }}"
+        data-repeat-hours="{{ promotion.repeat_hours | e }}" data-dismissal-days="{{ promotion.dismissal_days | e }}">
+    <form method="dialog" class="book-promotion__close-form">
+        <button type="submit" class="book-promotion__close" aria-label="Close book promotion" autofocus>
+            <span aria-hidden="true">×</span>
+        </button>
+    </form>
+    <div class="book-promotion__intro">
+        <img src="{{ promotion.cover | url | e }}" alt="" loading="lazy" decoding="async">
+        <div>
+            <h2 id="book-promotion-title">{{ promotion.title | e }}</h2>
+            <p id="book-promotion-description">{{ promotion.description | e }}</p>
+        </div>
+    </div>
+    <ul class="book-promotion__stores" aria-label="Amazon stores">
+        {% for country, url in promotion.stores.items() %}
+            <li><a href="{{ url | e }}">{{ country | e }}</a></li>
+        {% endfor %}
+    </ul>
+</dialog>

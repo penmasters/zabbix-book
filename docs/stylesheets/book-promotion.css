@@ -1,0 +1,113 @@
+.book-promotion-announcement a {
+  display: inline-block;
+  margin-inline-start: 0.3rem;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.book-promotion:not([open]) {
+  display: none;
+}
+
+.book-promotion {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  width: min(28rem, calc(100% - 1.2rem));
+  max-height: calc(100% - 1.2rem);
+  margin: auto;
+  padding: clamp(0.75rem, 4vw, 1.5rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.6rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  box-shadow: 0 0.5rem 2rem #0005;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.book-promotion::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+
+.book-promotion__close-form {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.25rem;
+}
+
+.book-promotion__close {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.3rem;
+  color: inherit;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.book-promotion__intro {
+  display: grid;
+  grid-template-columns: min(26%, 6rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.5rem, 3vw, 1rem);
+}
+
+.book-promotion__intro img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2529 / 3075;
+}
+
+.book-promotion__intro h2 {
+  margin: 0 0 0.3rem;
+  font-size: clamp(1rem, 4vw, 1.5rem);
+  line-height: 1.2;
+}
+
+.book-promotion__intro p {
+  margin: 0;
+}
+
+.book-promotion__stores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+  gap: 0.3rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book-promotion__stores a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  height: 100%;
+  padding: 0.25rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.3rem;
+  color: inherit;
+  text-align: center;
+  text-decoration: underline;
+}
+
+.book-promotion :is(a, button):hover {
+  background: var(--md-default-fg-color--lightest);
+}
+
+.book-promotion :focus-visible,
+.book-promotion-announcement a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media print {
+  .book-promotion {
+    display: none;
+  }
+}
