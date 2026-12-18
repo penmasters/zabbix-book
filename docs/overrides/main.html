@@ -81,7 +81,55 @@
     to avoid any issues with the hacky page.meta
 #}
 {% block scripts %}
-    {# Include original content before the additions #}
+    {% if config.extra.books and not is_book_print %}
+    <script>
+    (() => {
+      const books = [
+        {% for book in config.extra.books %}
+        { id: {{ book.id | tojson }}, url: {{ book.url | url | tojson }} },
+        {% endfor %}
+      ];
+      const current = {{ current_book.id | tojson if current_book else 'null' }};
+      const shared = {{ (shared_books | length > 1) | tojson }};
+      const root = new URL({{ config.site_url | tojson }});
+      const sharedRoot = new URL("ch00-getting-started/", root);
+      const storageKey = root.pathname + "selected-book";
+      let remembered;
+      try { remembered = sessionStorage.getItem(storageKey); } catch (_) {}
+      const requested = new URL(location.href).searchParams.get("book");
+      const selected = current || [requested, remembered].find(
+        id => books.some(book => book.id === id)
+      ) || books[0].id;
+      try { sessionStorage.setItem(storageKey, selected); } catch (_) {}
+
+      const groups = new Map();
+      document.querySelectorAll(".md-nav--primary > .md-nav__list > .md-nav__item--nested").forEach(group => {
+        const overview = group.querySelector("a[href]");
+        const book = books.find(book => overview &&
+          new URL(book.url, location.href).pathname === new URL(overview.href).pathname);
+        if (!book) return;
+        groups.set(group, book.id);
+        if (!shared || book.id === selected) return;
+        // Collapse the other book before the theme scrolls to the active link.
+        group.classList.remove("md-nav__item--active");
+        group.querySelectorAll(".md-nav__item--active, .md-nav__link--active").forEach(item => {
+          item.classList.remove("md-nav__item--active", "md-nav__link--active");
+        });
+        group.querySelectorAll("input.md-nav__toggle").forEach(toggle => { toggle.checked = false; });
+        group.querySelectorAll("nav[aria-expanded]").forEach(nav => { nav.setAttribute("aria-expanded", "false"); });
+      });
+
+      document.querySelectorAll("a[href]").forEach(link => {
+        const target = new URL(link.href);
+        if (target.origin !== sharedRoot.origin || !target.pathname.startsWith(sharedRoot.pathname)) return;
+        const group = link.closest(".md-nav--primary > .md-nav__list > .md-nav__item--nested");
+        target.searchParams.set("book", groups.get(group) || selected);
+        link.href = target.href;
+      });
+    })();
+    </script>
+    {% endif %}
+    {# Initialise the theme after resolving the shared page's sidebar branch. #}
     {{ super() }}
     {% if page %}
         {% if not page.meta %}
