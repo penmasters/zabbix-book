@@ -58,6 +58,8 @@ print edition, locators are rendered as page numbers.
 
 - <span id="index-cep"></span>**CEP**
     - *See* [complex event processing](#index-complex-event-processing)
+- <span id="index-chrony"></span>**Chrony**
+    - *See* [time synchronisation](#index-time-synchronisation)
 - <span id="index-clickhouse"></span>**ClickHouse**
     - [storing Zabbix data](ch13-advanced-security/storing-data-in-clickhousedb.md){ .index-target }
     - <span id="index-clickhouse-apm-telemetry"></span>[storing APM telemetry](ch04-zabbix-collecting-data/telemetry.md#how-apm-works-in-zabbix){ .index-target }
@@ -70,6 +72,7 @@ print edition, locators are rendered as page numbers.
     - <span id="index-complex-event-processing-sliding-windows"></span>[processing sliding time windows](ch07-zabbix-alerts/cep.md#sliding-time-windows){ .index-target }
     - *See also* [alerting](#index-alerting), [triggers](#index-triggers)
 - <span id="index-containers"></span>**containers**
+    - <span id="index-containers-podman-setup"></span>[preparing rootless Podman](ch00-getting-started/preparation.md#preparing-the-system-for-running-containers-using-podman){ .index-target }
     - <span id="index-containers-proxy-deployment"></span>[deploying proxies with Quadlet](ch03-zabbix-proxies/proxies-as-container.md#setting-up-containers){ .index-target }
     - <span id="index-containers-upgrading-proxies"></span>[upgrading proxy containers](ch03-zabbix-proxies/proxies-as-container.md#upgrading-our-containers){ .index-target }
     - <span id="index-containers-web-service-deployment"></span>[running the web service as a container](ch03-zabbix-proxies/web-services.md#installing-the-zabbix-web-service-as-a-container){ .index-target }
@@ -96,6 +99,8 @@ print edition, locators are rendered as page numbers.
 
 ## F {#index-letter-f}
 
+- <span id="index-firewalls"></span>**firewalls**
+    - [configuring the host firewall](ch00-getting-started/Requirements.md#firewall){ .index-target }
 - <span id="index-frontend-scripts"></span>**frontend scripts**
     - [creating](ch09-zabbix-extending/frontend-scripts.md){ .index-target }[](ch09-zabbix-extending/frontend-scripts.md#conclusion){ .index-range-end }
 
@@ -245,6 +250,8 @@ print edition, locators are rendered as page numbers.
     - <span id="index-snmp-low-level-discovery"></span>[low-level discovery](ch08-zabbix-lld/snmp-lld.md){ .index-target }[](ch08-zabbix-lld/snmp-lld.md#conclusion){ .index-range-end }
 - <span id="index-ssl"></span>**SSL**
     - *See* [TLS](#index-tls)
+- <span id="index-system-requirements"></span>**system requirements**
+    - [planning hardware and software requirements](ch00-getting-started/Requirements.md#requirements){ .index-target }
 
 ## T {#index-letter-t}
 
@@ -252,6 +259,8 @@ print edition, locators are rendered as page numbers.
     - [querying telemetry as regular item values](ch04-zabbix-collecting-data/telemetry.md#telemetry-query-items-in-brief){ .index-target }
     - [understanding timing and aggregation](ch04-zabbix-collecting-data/telemetry.md#understanding-query-timing-and-aggregation){ .index-target }
     - *See also* [OpenTelemetry](#index-opentelemetry), [items](#index-items)
+- <span id="index-time-synchronisation"></span>**time synchronisation**
+    - [configuring Chrony and time sources](ch00-getting-started/Requirements.md#time-server){ .index-target }
 - <span id="index-tls"></span>**TLS**
     - <span id="index-tls-mcp-connections"></span>[enabling TLS on the MCP server](ch09-zabbix-extending/mcp-server.md#securing-the-connection-with-tls){ .index-target }
     - <span id="index-tls-vault-connections"></span>[verifying Vault TLS certificates](ch13-advanced-security/using-vault.md#tls-configuration){ .index-target }

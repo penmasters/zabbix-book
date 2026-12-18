@@ -11,16 +11,16 @@ repo_url: https://github.com/penmasters/zabbix-book
 edit_uri: !ENV [ZABBIX_BOOK_EDIT_URI, "edit/main/docs/"]
 docs_dir: !ENV [ZABBIX_BOOK_DOCS_DIR, "docs"]
 
-# Navigation: each topic belongs to exactly one book.
+# Navigation: Getting started is shared; all other topics belong to one book.
 nav:
   - Welcome: index.md
   - Foreword: foreword.md
   - Guidelines: Guidelines.md
   - Book Tags: tags.md
   - Supporters and contributors: Supporters-Contributors.md
-  - Book 1 — Fundamentals:
+  - 'The Zabbix Book: Fundamentals':
       - Overview: fundamentals.md
-      - Getting started:
+      - 'Chapter 00 : Getting started': &getting_started
           - Initial steps: ch00-getting-started/initial-steps.md
           - System Requirements: ch00-getting-started/Requirements.md
           - ch00-getting-started/preparation.md
@@ -103,8 +103,9 @@ nav:
       - 'Chapter 16 : Real world examples':
           - Disk health on Windows: ch16-zabbix-real-world-examples/disk-health-windows.md
       - Subject index: subject-index-fundamentals.md
-  - Book 2 — Advanced:
+  - 'The Zabbix Book: Advanced':
       - Overview: advanced.md
+      - 'Chapter 00 : Getting started': *getting_started
       - 'Chapter 01 : Zabbix components and installation':
           - HA Setup: ch01-zabbix-components/ha-setup.md
       - 'Chapter 02 : Zabbix Frontend':
@@ -123,6 +124,7 @@ nav:
           - ch04-zabbix-collecting-data/ipmi.md
           - ch04-zabbix-collecting-data/database-odbc.md
           - ch04-zabbix-collecting-data/browser.md
+          - ch04-zabbix-collecting-data/telemetry.md
       - 'Chapter 05 : Triggers':
           - ch05-zabbix-triggers/advanced-triggers.md
       - 'Chapter 07 : Alerting':
@@ -147,8 +149,6 @@ nav:
           - ch13-advanced-security/chapter.md
           - Storing secrets: ch13-advanced-security/using-vault.md
           - Storing data in ClickHouse: ch13-advanced-security/storing-data-in-clickhousedb.md
-      - Application observability:
-          - ch04-zabbix-collecting-data/telemetry.md
       - 'Chapter 15 : Windows monitoring':
           - Zabbix Agent 2 Config Tips For Windows: ch15-windows/windows-zabbix-agent2-config-tips.md
       - 'Chapter 16 : Real world examples':
@@ -205,16 +205,13 @@ extra_css:
   - stylesheets/book-promotion.css
 
 extra:
-  book_edition: X.X LTS
   books:
     - id: fundamentals
-      number: 1
       title: Fundamentals
       description: Install, configure and operate the core Zabbix platform.
       landing: fundamentals.md
       index: subject-index-fundamentals.md
     - id: advanced
-      number: 2
       title: Advanced
       description: Extend Zabbix with advanced collection, automation and architecture.
       landing: advanced.md

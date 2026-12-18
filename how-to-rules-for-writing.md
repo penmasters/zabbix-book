@@ -195,17 +195,18 @@ undefined cross-references, and stale generated output.
 
 ## The two books
 
-`mkdocs.yml` declares the contents of Book 1 — Fundamentals and Book 2 —
-Advanced under `nav`. The small book metadata lives under `extra.books`.
-Chapter headings can appear in both books, but each topic must appear in exactly
-one. Keep existing topic filenames so that published links continue
-to work. Add every new chapter section to one book; the build rejects duplicate
-or unassigned topics.
+`mkdocs.yml` declares the contents of *The Zabbix Book: Fundamentals* and
+*The Zabbix Book: Advanced* under `nav`. The small book metadata lives under
+`extra.books`.
 
-The `extra.book_edition` value in `mkdocs.yml` controls both book titles. It
-remains `X.X LTS` during development and is set to the intended LTS version when
-preparing a release.
-It is independent of the advertisement for the existing 8.0 paperback.
+Every chapter has a numbered heading. Keep the existing chapter and figure
+numbers, and keep each topic under its matching chapter number. Keep existing
+topic filenames so that published links continue to work.
+
+Getting started is Chapter 00 in both books and uses the same Markdown pages.
+Its navigation list is shared through the `getting_started` YAML anchor. All
+other topics must appear in exactly one book. Add every new chapter section to
+one book; the build rejects duplicate or unassigned topics.
 
 Each book overview includes its contents, subject index, and a link to its own
 print version. Cross-book references in print link to the topic on the website;

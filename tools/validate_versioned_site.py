@@ -62,10 +62,11 @@ def validate_books(root: Path) -> list[str]:
             problems.append(f"{printed}: missing printed manuscript")
             continue
         ids = [node["id"] for node in content.select("[id]")]
+        current_sources = set(nav_pages(book["chapters"]))
         for candidate in books:
             for source in nav_pages(candidate["chapters"]):
                 key = get_page_key(quote(source.removesuffix(".md")) + "/")
-                expected_count = 1 if candidate["id"] == book["id"] else 0
+                expected_count = 1 if source in current_sources else 0
                 if ids.count(key) != expected_count:
                     problems.append(f"{printed}: topic ownership/count incorrect for {source}")
         for link in content.select(".subject-index a[href]"):

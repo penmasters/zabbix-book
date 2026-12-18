@@ -52,8 +52,7 @@
     <nav class="book-choices" aria-label="Choose a book">
         {% for book in config.extra.books %}
             <a class="book-choice book-choice--{{ book.id }}" href="{{ book.url | url }}">
-                <span class="book-choice__number">Book {{ book.number }}</span>
-                <span class="book-choice__series">The Zabbix Book: {{ config.extra.book_edition | e }}:</span>
+                <span class="book-choice__series">The Zabbix Book:</span>
                 <strong class="book-choice__title">{{ book.title | e }}</strong>
                 <span class="book-choice__description">{{ book.description | e }}</span>
                 <span class="book-choice__action">Explore {{ book.title | e }} <span aria-hidden="true">→</span></span>
@@ -63,9 +62,14 @@
 {% elif current_book and not is_book_print %}
     <div class="book-location">
         <a href="{{ current_book.url | url }}">
-            <span class="book-number">Book {{ current_book.number }}</span>
             {{ current_book.full_title | e }}
         </a>
+    </div>
+{% elif shared_books and not is_book_print %}
+    <div class="book-location">
+        {% for book in shared_books %}
+            <a href="{{ book.url | url }}">{{ book.full_title | e }}</a>{% if not loop.last %} · {% endif %}
+        {% endfor %}
     </div>
 {% endif %}
 
