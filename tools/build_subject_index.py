@@ -380,34 +380,13 @@ def render_entries(entries: tuple[Entry, ...], source: Path, title: str = "Subje
     return "\n".join(lines)
 
 
-def render_index_directory(books: list[dict], indexes: dict[str, tuple[Entry, ...]]) -> str:
-    """Retain the old index URL and term anchors as a directory to both indexes."""
+def render_index_directory(books: list[dict]) -> str:
+    """Link readers to the subject index for each book."""
     lines = [
         "# Subject indexes", "",
         "Each book has its own subject index:", "",
         *(f"- [The Zabbix Book: {book['title']}]({book['index']})" for book in books),
-        "", "## Find an index entry", "",
     ]
-    destinations: dict[str, tuple[str, list[str]]] = {}
-    for book in books:
-        for entry in indexes[book["id"]]:
-            terms = [(entry.term, anchor_id(entry.term))] + [
-                (f"{entry.term}, {sub.term}", anchor_id(f"{entry.term}-{sub.term}"))
-                for sub in entry.subterms
-            ]
-            for term, anchor in terms:
-                if anchor not in destinations:
-                    destinations[anchor] = (term, [])
-                destinations[anchor][1].append(
-                    f"[{book['title']}]({book['index']}#{anchor})"
-                )
-    current_letter = None
-    for anchor, (term, links) in sorted(destinations.items(), key=lambda item: item[1][0].casefold()):
-        letter = term[0].upper()
-        if letter != current_letter:
-            lines.extend(["", f"### {letter} {{#index-letter-{letter.casefold()}}}", ""])
-            current_letter = letter
-        lines.append(f'- <span id="{anchor}"></span>**{term}** — {", ".join(links)}')
     return "\n".join(lines) + "\n"
 
 
@@ -431,7 +410,7 @@ def main() -> int:
                     indexes[book["id"]], source, f"{book['title']} — Subject index"
                 ) for book in books
             }
-            outputs[DEFAULT_OUTPUT] = render_index_directory(books, indexes)
+            outputs[DEFAULT_OUTPUT] = render_index_directory(books)
     except IndexError as exc:
         print(f"subject-index: {exc}", file=sys.stderr)
         return 1

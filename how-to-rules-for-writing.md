@@ -173,8 +173,7 @@ the book.
 The two subject indexes are generated from `index/en.yml`, using the topic
 allocation in the `nav` section of `mkdocs.yml`. Do not edit
 `docs/subject-index-fundamentals.md`, `docs/subject-index-advanced.md`, or the
-compatibility directory at
-`docs/subject-index.md` directly.
+index selection page at `docs/subject-index.md` directly.
 
 Index concepts and useful tasks rather than every occurrence of a word. Prefer
 the section where a concept is explained, configured, or troubleshot. Use a
