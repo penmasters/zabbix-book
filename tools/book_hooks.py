@@ -96,6 +96,15 @@ def on_nav(nav, config, files):
 
 @event_priority(-50)
 def on_page_context(context, page, config, nav):
+    # Shared pages have a neutral breadcrumb parent. Mark their real sidebar
+    # branches from their children so the theme keeps Getting started expanded.
+    def activate_sections(items):
+        for item in items:
+            if item.children:
+                activate_sections(item.children)
+                item.active = any(child.active for child in item.children)
+
+    activate_sections(nav.items)
     book = owner(page.file.src_uri, config)
     context["current_book"] = book
     context["shared_books"] = books_for_page(page.file.src_uri, config) if book is None else []
