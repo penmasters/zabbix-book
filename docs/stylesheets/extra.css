@@ -280,14 +280,6 @@ img[alt$="><"] {
   box-shadow: 0 .25rem 1rem #00000012;
 }
 
-.book-choice__number, .book-number {
-  color: var(--md-typeset-a-color);
-  font-size: .65rem;
-  font-weight: 700;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-}
-
 .book-choice__series { font-size: .75rem; }
 .book-choice__title { font-size: 1.45rem; line-height: 1.2; }
 .book-choice__description { flex: 1; font-size: .75rem; line-height: 1.6; }
@@ -299,7 +291,6 @@ img[alt$="><"] {
   border-bottom: 1px solid var(--md-default-fg-color--lightest);
   font-size: .7rem;
 }
-.book-number { margin-right: .4rem; }
 
 .md-nav--primary > .md-nav__list > .md-nav__item--nested {
   margin-top: .75rem;

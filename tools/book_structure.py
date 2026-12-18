@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import re
 from typing import Iterator
 
 from mkdocs.utils.yaml import yaml_load
@@ -23,8 +24,8 @@ def nav_pages(items: list) -> Iterator[str]:
                     yield value
 
 
-def book_title(book: dict, edition: str) -> str:
-    return f"The Zabbix Book: {edition}: {book['title']}"
+def book_title(book: dict) -> str:
+    return f"The Zabbix Book: {book['title']}"
 
 
 def load_books(root: Path = ROOT, config=None) -> dict:
@@ -32,14 +33,12 @@ def load_books(root: Path = ROOT, config=None) -> dict:
         with (root / "mkdocs.yml").open(encoding="utf-8") as stream:
             config = yaml_load(stream)
     extra = config.get("extra", {})
-    data = {"edition": extra.get("book_edition"), "books": []}
-    if not isinstance(data["edition"], str) or not data["edition"].strip():
-        raise ValueError("mkdocs.yml must declare extra.book_edition")
+    data = {"books": []}
     if [book["id"] for book in extra.get("books", [])] != ["fundamentals", "advanced"]:
         raise ValueError("Declare Fundamentals followed by Advanced in extra.books")
     for metadata in extra["books"]:
         book = dict(metadata)
-        book["label"] = f"Book {book['number']} — {book['title']}"
+        book["label"] = book_title(book)
         groups = [item[book["label"]] for item in config.get("nav", [])
                   if isinstance(item, dict) and book["label"] in item]
         if len(groups) != 1:
@@ -50,16 +49,41 @@ def load_books(root: Path = ROOT, config=None) -> dict:
             raise ValueError(f"{book['label']} must start with Overview and end with Subject index")
         book["chapters"] = group[1:-1]
         data["books"].append(book)
-    owners: dict[str, str] = {}
-    for book in data["books"]:
-        for page in nav_pages(book["chapters"]):
-            if page in owners:
-                raise ValueError(f"Topic occurs more than once: {page}")
-            owners[page] = book["id"]
     expected = {
         page.relative_to(root / "docs").as_posix()
         for page in (root / "docs").glob("ch*/*.md")
     }
+    shared = {page for page in expected if page.startswith("ch00-getting-started/")}
+    owners: dict[str, set[str]] = {}
+    getting_started = None
+    for book in data["books"]:
+        seen = set()
+        for chapter in book["chapters"]:
+            if not isinstance(chapter, dict) or len(chapter) != 1:
+                raise ValueError("Every chapter must have a numbered heading")
+            label, contents = next(iter(chapter.items()))
+            match = re.fullmatch(r"Chapter (\d{2}) : .+", label)
+            if label == "Getting started":
+                number = "00"
+                if getting_started is not None and contents != getting_started:
+                    raise ValueError("Getting started must use the same contents in both books")
+                getting_started = contents
+            elif match and match[1] != "00":
+                number = match[1]
+            else:
+                raise ValueError(f"Chapter numbering must start at 01: {label}")
+            for page in nav_pages(contents):
+                if not page.startswith(f"ch{number}-"):
+                    raise ValueError(f"Topic does not match chapter/figure number: {label}: {page}")
+                if page in seen:
+                    raise ValueError(f"Topic occurs more than once in {book['label']}: {page}")
+                seen.add(page)
+                owners.setdefault(page, set()).add(book["id"])
+        if not shared <= seen:
+            raise ValueError(f"Getting started is missing from {book['label']}")
+    duplicated = {page for page, books in owners.items() if len(books) > 1}
+    if duplicated != shared:
+        raise ValueError(f"Only Getting started may occur in both books: {sorted(duplicated - shared)}")
     if set(owners) != expected:
         raise ValueError(
             f"Book contents differ from chapter files; "

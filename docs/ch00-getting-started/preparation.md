@@ -23,7 +23,8 @@ way.
 
 When using a Red Hat-based system in a test or lab environment, you may (temporarily) disable SELinux to prevent it from interfering with the installation and initial configuration of Zabbix.
 
-Do not disable SELinux on production systems. For production deployments, SELinux should remain enabled and enforcing. Refer to the [SELinux configuration section](../ch13-advanced-security/selinux-zabbix.md) in the Database storage and security chapter for instructions on configuring the required policies for Zabbix.
+Do not disable SELinux on production systems. For production deployments, SELinux should remain enabled and enforcing. Refer to the [SELinux configuration section](../ch13-advanced-security/selinux-zabbix.md) in the Database storage and security chapter of
+*The Zabbix Book: Fundamentals* for instructions on configuring the required policies for Zabbix.
 
 To check the current status of SELinux, you can use the following command: `sestatus`
 

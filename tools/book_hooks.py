@@ -12,6 +12,7 @@ from bs4 import BeautifulSoup
 from mkdocs.plugins import event_priority
 from mkdocs.structure.files import File
 from mkdocs.structure.pages import Page
+from mkdocs.structure.nav import Section
 from mkdocs.utils import get_relative_url
 from mkdocs_print_site_plugin.renderer import Renderer
 from mkdocs_print_site_plugin.urls import get_page_key
@@ -28,16 +29,21 @@ def on_config(config):
     structure = load_books(ROOT, config=config)
     config.extra["books"] = structure["books"]
     for book in structure["books"]:
-        book["full_title"] = book_title(book, structure["edition"])
+        book["full_title"] = book_title(book)
         book["pages"] = list(nav_pages(book["chapters"]))
         book["url"] = File(book["landing"], "", config.site_dir, config.use_directory_urls).url
         book["print"] = f"print_{book['id']}/"
     return config
 
 
+def books_for_page(path, config):
+    return [book for book in config.extra["books"]
+            if path in book["pages"] or path in (book["landing"], book["index"])]
+
+
 def owner(path, config):
-    return next((book for book in config.extra["books"]
-                 if path in book["pages"] or path in (book["landing"], book["index"])), None)
+    books = books_for_page(path, config)
+    return books[0] if len(books) == 1 else None
 
 
 def contents_markdown(items, docs_dir, depth=0):
@@ -76,6 +82,15 @@ def on_nav(nav, config, files):
     plugin = config.plugins["print-site"]
     if plugin.config["enabled"]:
         plugin.renderer.items = []
+    # MkDocs uses one Page object per URL, even when both books link to it.
+    nav.pages = list({page.file.src_uri: page for page in nav.pages}.values())
+    shared = [page for page in nav.pages if len(books_for_page(page.file.src_uri, config)) > 1]
+    if shared:
+        chapter = Section("Getting started", shared)
+        for page in shared:
+            # A shared page has a neutral breadcrumb and links to both books.
+            page.parent = chapter
+            page.previous_page = page.next_page = None
     return nav
 
 
@@ -83,6 +98,7 @@ def on_nav(nav, config, files):
 def on_page_context(context, page, config, nav):
     book = owner(page.file.src_uri, config)
     context["current_book"] = book
+    context["shared_books"] = books_for_page(page.file.src_uri, config) if book is None else []
     context["show_book_choices"] = page.file.src_uri == "index.md"
     if book:
         page.url_to_print_page = get_relative_url(book["print"], page.url)
@@ -100,7 +116,7 @@ def on_post_build(config):
     def write_print(page, content, toc, book=None):
         page.content, page.toc = content, toc
         context = dict(plugin.context, page=page, current_book=book,
-                       show_book_choices=False, is_book_print=True)
+                       shared_books=[], show_book_choices=False, is_book_print=True)
         html = template.render(context)
         html = html.replace('loading="lazy"', '')
         script = """<script>document.addEventListener('DOMContentLoaded', function () {
@@ -119,7 +135,7 @@ remove_material_navigation(); remove_mkdocs_theme_navigation(); generate_toc();
         settings = copy(plugin.config)
         renderer = Renderer(settings, config, print_page=page)
         renderer.items = section.children
-        allowed = {p.url for p in nav.pages if owner(p.file.src_uri, config) == book}
+        allowed = {p.url for p in nav.pages if book in books_for_page(p.file.src_uri, config)}
         originals = []
         try:
             for topic in nav.pages:

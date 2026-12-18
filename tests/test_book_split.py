@@ -18,10 +18,16 @@ from build_subject_index import (
 
 
 class BookSplitTests(unittest.TestCase):
-    def test_all_topics_have_exactly_one_home(self):
+    def test_only_getting_started_is_shared(self):
         books = load_books()["books"]
         pages = [list(nav_pages(book["chapters"])) for book in books]
-        self.assertFalse(set(pages[0]) & set(pages[1]))
+        shared = {
+            "ch00-getting-started/initial-steps.md",
+            "ch00-getting-started/Requirements.md",
+            "ch00-getting-started/preparation.md",
+        }
+        self.assertEqual(set(pages[0]) & set(pages[1]), shared)
+        self.assertEqual(books[0]["chapters"][0], books[1]["chapters"][0])
         expected = {p.relative_to(ROOT / "docs").as_posix() for p in (ROOT / "docs").glob("ch*/*.md")}
         self.assertEqual(set(pages[0]) | set(pages[1]), expected)
         for path in (
@@ -44,11 +50,11 @@ class BookSplitTests(unittest.TestCase):
                 (root / "docs/ch01-test").mkdir(parents=True)
                 (root / "docs/ch01-test/topic.md").write_text("# Topic\n")
                 data = deepcopy(structure)
-                data["books"][0]["chapters"] = ["ch01-test/topic.md"]
-                data["books"][1]["chapters"] = ["ch01-test/topic.md"] if duplicate else []
+                data["books"][0]["chapters"] = [{"Chapter 01 : Test": ["ch01-test/topic.md"]}]
+                data["books"][1]["chapters"] = [{"Chapter 01 : Test": ["ch01-test/topic.md"]}] if duplicate else []
                 if not duplicate:
                     (root / "docs/ch01-test/new.md").write_text("# New\n")
-                config = {"extra": {"book_edition": data["edition"], "books": []}, "nav": []}
+                config = {"extra": {"books": []}, "nav": []}
                 for book in data["books"]:
                     chapters = book.pop("chapters")
                     config["extra"]["books"].append(book)
@@ -68,21 +74,67 @@ class BookSplitTests(unittest.TestCase):
         metadata = config["extra"]["books"]
         self.assertTrue(all("chapters" not in book for book in metadata))
         groups = {label: items for item in config["nav"] for label, items in item.items()}
-        first = groups["Book 1 — Fundamentals"]
-        second = groups["Book 2 — Advanced"]
-        moved = first.pop(-2)
+        first = groups["The Zabbix Book: Fundamentals"]
+        second = groups["The Zabbix Book: Advanced"]
+        moved = first[-2]["Chapter 16 : Real world examples"].pop()
+        first.pop(-2)
+        second[-2]["Chapter 16 : Real world examples"].append(moved)
         moved_pages = set(nav_pages([moved]))
-        second.insert(-1, moved)
         books = load_books(config=config)["books"]
         self.assertFalse(moved_pages & set(nav_pages(books[0]["chapters"])))
         self.assertTrue(moved_pages <= set(nav_pages(books[1]["chapters"])))
 
-    def test_titles_follow_edition_setting(self):
-        book = load_books()["books"][0]
-        self.assertEqual(book_title(book, "X.X LTS"), "The Zabbix Book: X.X LTS: Fundamentals")
-        self.assertEqual(book_title(book, "10.0 LTS"), "The Zabbix Book: 10.0 LTS: Fundamentals")
+    def test_book_titles_are_consistent(self):
+        books = load_books()["books"]
+        self.assertEqual([book_title(book) for book in books], [
+            "The Zabbix Book: Fundamentals", "The Zabbix Book: Advanced",
+        ])
+        self.assertTrue(all(book["label"] == book_title(book) for book in books))
+        for book in books:
+            heading = (ROOT / "docs" / book["landing"]).read_text().splitlines()[0]
+            self.assertEqual(heading, "# " + book_title(book))
 
-    def test_index_partition_preserves_every_locator_once(self):
+    def test_apm_and_all_topics_keep_their_chapter_numbers(self):
+        books = load_books()["books"]
+        advanced = books[1]
+        collection = next(ch["Chapter 04 : Collecting data"]
+                          for ch in advanced["chapters"] if "Chapter 04 : Collecting data" in ch)
+        self.assertIn("ch04-zabbix-collecting-data/telemetry.md", collection)
+        for book in books:
+            self.assertEqual(next(iter(book["chapters"][0])), "Getting started")
+            self.assertTrue(next(iter(book["chapters"][1])).startswith("Chapter 01 : "))
+            for chapter in book["chapters"][1:]:
+                label, contents = next(iter(chapter.items()))
+                self.assertRegex(label, r"^Chapter [0-9]{2} : ")
+                number = label.split()[1]
+                self.assertNotEqual(number, "00")
+                self.assertTrue(all(page.startswith(f"ch{number}-") for page in nav_pages(contents)))
+
+    def test_other_topics_cannot_be_shared(self):
+        from mkdocs.utils.yaml import yaml_load
+
+        with (ROOT / "mkdocs.yml").open() as stream:
+            config = yaml_load(stream)
+        groups = {label: items for item in config["nav"] for label, items in item.items()}
+        advanced = groups["The Zabbix Book: Advanced"]
+        collection = next(ch["Chapter 04 : Collecting data"] for ch in advanced
+                          if isinstance(ch, dict) and "Chapter 04 : Collecting data" in ch)
+        collection.append("ch04-zabbix-collecting-data/dependent.md")
+        with self.assertRaisesRegex(ValueError, "Only Getting started"):
+            load_books(config=config)
+
+    def test_getting_started_must_remain_in_both_books(self):
+        from mkdocs.utils.yaml import yaml_load
+
+        with (ROOT / "mkdocs.yml").open() as stream:
+            config = yaml_load(stream)
+        advanced = next(group["The Zabbix Book: Advanced"] for group in config["nav"]
+                        if "The Zabbix Book: Advanced" in group)
+        advanced.pop(1)
+        with self.assertRaisesRegex(ValueError, "Getting started is missing"):
+            load_books(config=config)
+
+    def test_indexes_share_only_getting_started_locators(self):
         entries = load_entries(ROOT / "index/en.yml")
 
         def targets(items):
@@ -97,7 +149,9 @@ class BookSplitTests(unittest.TestCase):
             terms.update(entry.term for entry in selected)
             actual.extend(targets(selected))
             self.assertTrue(all(t.start.partition("#")[0] in pages for t in targets(selected)))
-        self.assertCountEqual(actual, targets(entries))
+        expected = [target for target in targets(entries)
+                    for _ in range(2 if target.start.startswith("ch00-getting-started/") else 1)]
+        self.assertCountEqual(actual, expected)
         self.assertEqual(terms, {entry.term for entry in entries})
 
     def test_reference_only_index_heading_keeps_local_destinations(self):
