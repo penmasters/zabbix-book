@@ -49,7 +49,17 @@
 {% endif %}
 
 {% if show_book_choices %}
-    {% include "partials/book-choices.html" %}
+    <nav class="book-choices" aria-label="Choose a book">
+        {% for book in config.extra.books %}
+            <a class="book-choice book-choice--{{ book.id }}" href="{{ book.url | url }}">
+                <span class="book-choice__number">Book {{ book.number }}</span>
+                <span class="book-choice__series">The Zabbix Book: {{ config.extra.book_edition | e }}:</span>
+                <strong class="book-choice__title">{{ book.title | e }}</strong>
+                <span class="book-choice__description">{{ book.description | e }}</span>
+                <span class="book-choice__action">Explore {{ book.title | e }} <span aria-hidden="true">→</span></span>
+            </a>
+        {% endfor %}
+    </nav>
 {% elif current_book and not is_book_print %}
     <div class="book-location">
         <a href="{{ current_book.url | url }}">

@@ -203,7 +203,6 @@ extra_css:
   - stylesheets/extra.css
   - stylesheets/linewrap.css
   - stylesheets/book-promotion.css
-  - stylesheets/books.css
 
 extra:
   book_edition: X.X LTS
