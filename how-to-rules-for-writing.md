@@ -212,6 +212,10 @@ Each book overview includes its contents, subject index, and a link to its own
 print version. Cross-book references in print link to the topic on the website;
 they do not repeat it in the other book.
 
+In chapter text, refer to *The Zabbix Book: Fundamentals* and
+*The Zabbix Book: Advanced* by title. Keep these references in the Markdown
+source so that they also appear in the printed books.
+
 To preview the development changes alongside the unchanged published edition:
 
 ```bash

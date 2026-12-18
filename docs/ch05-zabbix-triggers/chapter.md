@@ -1,7 +1,8 @@
 # Setting up triggers
 
 In this chapter, we'll **explore triggers in depth**, starting with the basics
-of setting up step triggers in Book 1 and progressing to **advanced trigger configurations** in Book 2.
+of setting up step triggers. *The Zabbix Book: Advanced* continues with
+**advanced trigger configurations**.
 You'll gain a thorough understanding of how triggers work, ensuring you can leverage
 them effectively to monitor your infrastructure.
 

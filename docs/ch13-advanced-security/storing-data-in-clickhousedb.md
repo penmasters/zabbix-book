@@ -385,8 +385,9 @@ This confirms the HTTP interface is working and the user has sufficient permissi
 ## Importing the Zabbix History Schema
 
 The Zabbix package `zabbix-sql-scripts` contains helper scripts that automatically create
-the required ClickHouse tables. Refer to [Book 1 — Chapter 0 - Getting Started: Preparing the system for Zabbix](../ch00-getting-started/preparation.md#install-the-zabbix-repository)
-to install the Zabbix repository and then install the `zabbix-sql-scripts` package.
+the required ClickHouse tables. Refer to [Preparing the system for Zabbix](../ch00-getting-started/preparation.md#install-the-zabbix-repository)
+in *The Zabbix Book: Fundamentals* to install the Zabbix repository and then
+install the `zabbix-sql-scripts` package.
 
 Navigate to the ClickHouse database scripts:
 

@@ -399,8 +399,9 @@ using JSONPath and may apply additional preprocessing steps like type conversion
 Ten metrics, one query. A hundred metrics, one query. This is not a marginal
 optimisation, in environments monitoring dozens of databases, it is the difference
 between sustainable load and an ODBC poller pool in permanent saturation.
-Refer to the [Book 1 — Dependent items chapter](./dependent.md) for more details on
-dependent item configuration and JSONPath extraction.
+Refer to the [Dependent items](./dependent.md) section in
+*The Zabbix Book: Fundamentals* for more details on dependent item configuration
+and JSONPath extraction.
 
 !!! warning "Type Consistency with `db.odbc.get`"
 

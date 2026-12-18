@@ -2,8 +2,8 @@
 
 Each book has its own subject index:
 
-- [Book 1 — Fundamentals](subject-index-fundamentals.md)
-- [Book 2 — Advanced](subject-index-advanced.md)
+- [The Zabbix Book: Fundamentals](subject-index-fundamentals.md)
+- [The Zabbix Book: Advanced](subject-index-advanced.md)
 
 ## Find an index entry
 

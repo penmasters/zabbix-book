@@ -308,8 +308,8 @@ Zabbix API method.
     Here is a simple script that will send a value to a Zabbix trapper item using
     the Zabbix API. It assumes you have already obtained an API token and stored
     it in a file called `token.conf` in the same directory as the script. Refer
-    to the [Book 2 — Zabbix API](../ch12-zabbix-api/chapter.md) chapter for more details
-    on how to obtain an API token:
+    to the [Zabbix API](../ch12-zabbix-api/chapter.md) chapter in
+    *The Zabbix Book: Advanced* for more details on how to obtain an API token:
 
     ```bash
     #!/bin/bash

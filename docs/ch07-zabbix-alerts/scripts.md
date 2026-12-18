@@ -7,7 +7,8 @@ tags: [advanced, expert]
 
 # Custom Alert Scripts
 
-[Book 1 — Media types](media-types.md) covered media types in full, including the **Script** type.
+The [Media types](media-types.md) section in *The Zabbix Book: Fundamentals*
+covered media types in full, including the **Script** type.
 This chapter goes one level deeper. You will learn exactly how Zabbix hands
 off data to an external script, what constraints apply, and how to write a script
 that does something genuinely useful. By the end you will have a working alert
@@ -40,7 +41,8 @@ talks to an API, writes a file, or sends an email, is entirely up to you.
 
 ## Why Use a Script Instead of a Webhook?
 
-Webhooks (covered in [Book 1 — Media types](media-types.md#webhook)) are the preferred modern approach for
+Webhooks (covered in [Media types](media-types.md#webhook) in
+*The Zabbix Book: Fundamentals*) are the preferred modern approach for
 integrating with external HTTP services. So when does a custom script make more
 sense?
 

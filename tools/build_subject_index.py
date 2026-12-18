@@ -385,7 +385,7 @@ def render_index_directory(books: list[dict], indexes: dict[str, tuple[Entry, ..
     lines = [
         "# Subject indexes", "",
         "Each book has its own subject index:", "",
-        *(f"- [Book {book['number']} — {book['title']}]({book['index']})" for book in books),
+        *(f"- [The Zabbix Book: {book['title']}]({book['index']})" for book in books),
         "", "## Find an index entry", "",
     ]
     destinations: dict[str, tuple[str, list[str]]] = {}

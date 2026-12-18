@@ -556,8 +556,9 @@ In the following section, we will show how to run the simulator using Podman
 resulting in a Redfish service listening on port 8000. You can also run the
 simulator using Docker, by replacing `podman` with `docker` in the commands below.
 
-Refer to the [Book 1 — _Preparing the system for Zabbix_](../ch00-getting-started/preparation.md#preparing-the-system-for-running-containers-using-podman)
-chapter for instructions on preparing your system for running containers using Podman.
+Refer to the [_Preparing the system for Zabbix_](../ch00-getting-started/preparation.md#preparing-the-system-for-running-containers-using-podman)
+section in *The Zabbix Book: Fundamentals* for instructions on preparing your
+system for running containers using Podman.
 
 ---
 
@@ -708,7 +709,8 @@ No authentication or headers are required for the mock server.
 
 ???+ note
     At this stage, we are deliberately storing the entire response. In the next
-    step, we will extract individual values using [Book 1 — Dependent items](./dependent.md).
+    step, we will extract individual values using [Dependent items](./dependent.md),
+    as described in *The Zabbix Book: Fundamentals*.
 
 After a short wait, the item should start collecting data. This can be verified
 under `Monitoring` | `Latest data`
@@ -754,7 +756,8 @@ _4.80 Latest data_
 
 ???+ note
     If you have no idea how LLD (Low Level Discovery) works it's best to skip
-    this for now and cover the [Book 1 — LLD chapter first](../ch08-zabbix-lld/chapter.md).
+    this for now and cover the [LLD chapter](../ch08-zabbix-lld/chapter.md)
+    in *The Zabbix Book: Fundamentals* first.
 
 Redfish exposes many resources as collections containing a Members array. This
 structure is ideal for Zabbix Low-Level Discovery (LLD) because it allows

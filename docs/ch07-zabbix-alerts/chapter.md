@@ -108,8 +108,9 @@ that Zabbix responds to the right events in the right way.
 as well as custom alert scripts for integrations that Zabbix does not support
 natively.
 
-**Custom alert scripts** in Book 2 cover how to write and deploy scripts that Zabbix calls
-as a media type, giving you full control over the notification delivery mechanism.
+**Custom alert scripts** in *The Zabbix Book: Advanced* cover how to write and
+deploy scripts that Zabbix calls as a media type, giving you full control over
+the notification delivery mechanism.
 
 By combining a precise trigger, a well-scoped action, a working media type, and
 correctly configured user media, you have a complete and testable alerting pipeline.
