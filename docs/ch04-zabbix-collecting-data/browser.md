@@ -77,8 +77,9 @@ For this setup, you will need Podman installed to deploy the Selenium Standalone
 Server container. You can also use Docker if you prefer by replacing `podman` with
  `docker` in the commands below.
 
-Refer to the [_Preparing the system for Zabbix_](../ch00-getting-started/preparation.md#preparing-the-system-for-running-containers-using-podman) 
-chapter for instructions on preparing your system for running containers using Podman.
+Refer to the [_Preparing the system for Zabbix_](../ch00-getting-started/preparation.md#preparing-the-system-for-running-containers-using-podman)
+section in *The Zabbix Book: Fundamentals* for instructions on preparing your
+system for running containers using Podman.
 
 
 The following `podman run` command is used to start the Selenium Server with Chrome

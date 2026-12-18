@@ -9,7 +9,7 @@ build:
 	python3 tools/build_versioned_site.py \
 		--repository . \
 		--metadata .github/docs-versions.yml \
-		--use-current-checkout \
+		--current-version main \
 		--output .build/site \
 		--base-url http://localhost:8000/
 

@@ -7,9 +7,13 @@ import argparse
 import json
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
+from bs4 import BeautifulSoup
 import yaml
+
+from book_structure import load_books, nav_pages
+from mkdocs_print_site_plugin.urls import get_page_key
 
 
 class References(HTMLParser):
@@ -38,6 +42,49 @@ def exists(site: Path, page: Path, reference: str) -> bool:
     elif candidate.is_dir():
         candidate /= "index.html"
     return candidate.exists()
+
+
+def validate_books(root: Path) -> list[str]:
+    """Check actual rendered ownership and index anchors, including print."""
+    problems = []
+    books = load_books()["books"]
+    for book in books:
+        required = (book["landing"], book["index"], f"print_{book['id']}.md")
+        for source in required:
+            if not (root / source.removesuffix(".md") / "index.html").is_file():
+                problems.append(f"{root}: missing book output for {source}")
+        printed = root / f"print_{book['id']}/index.html"
+        if not printed.is_file():
+            continue
+        soup = BeautifulSoup(printed.read_text(encoding="utf-8"), "html.parser")
+        content = soup.select_one("#print-site-page")
+        if content is None:
+            problems.append(f"{printed}: missing printed manuscript")
+            continue
+        ids = [node["id"] for node in content.select("[id]")]
+        for candidate in books:
+            for source in nav_pages(candidate["chapters"]):
+                key = get_page_key(quote(source.removesuffix(".md")) + "/")
+                expected_count = 1 if candidate["id"] == book["id"] else 0
+                if ids.count(key) != expected_count:
+                    problems.append(f"{printed}: topic ownership/count incorrect for {source}")
+        for link in content.select(".subject-index a[href]"):
+            href = link["href"]
+            if not href.startswith("#") or href[1:] not in ids:
+                problems.append(f"{printed}: invalid book index destination {href}")
+
+        index = root / book["index"].removesuffix(".md") / "index.html"
+        if index.is_file():
+            soup = BeautifulSoup(index.read_text(encoding="utf-8"), "html.parser")
+            allowed = {
+                (root / path.removesuffix(".md") / "index.html").resolve()
+                for path in nav_pages(book["chapters"])
+            }
+            for link in soup.select(".subject-index .index-target, .subject-index .index-range-end"):
+                target = (index.parent / unquote(urlsplit(link["href"]).path) / "index.html").resolve()
+                if target not in allowed:
+                    problems.append(f"{index}: index points outside its book: {link['href']}")
+    return problems
 
 
 def main() -> int:
@@ -77,6 +124,8 @@ def main() -> int:
             encoding="utf-8", errors="replace"
         ):
             problems.append(f"missing version selector hook in {url}index.html")
+        if index.is_file() and 'class="book-choices"' in index.read_text(encoding="utf-8"):
+            problems.extend(validate_books(root))
         for alias in aliases:
             if not (site / alias / "index.html").is_file():
                 problems.append(f"missing alias redirect {alias}index.html")

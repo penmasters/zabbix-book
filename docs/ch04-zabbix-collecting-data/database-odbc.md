@@ -399,8 +399,9 @@ using JSONPath and may apply additional preprocessing steps like type conversion
 Ten metrics, one query. A hundred metrics, one query. This is not a marginal
 optimisation, in environments monitoring dozens of databases, it is the difference
 between sustainable load and an ODBC poller pool in permanent saturation.
-Refer to the [Dependent items chapter](./dependent.md) for more details on
-dependent item configuration and JSONPath extraction.
+Refer to the [Dependent items](./dependent.md) section in
+*The Zabbix Book: Fundamentals* for more details on dependent item configuration
+and JSONPath extraction.
 
 !!! warning "Type Consistency with `db.odbc.get`"
 
@@ -463,7 +464,7 @@ Low-Level Discovery — automatically generating monitoring items for database o
 whose existence cannot be known at template design time. Tables, schemas, replication
 slots, partitions, named queues: anything the database can enumerate, Zabbix can
 discover and monitor.
-We will cover Low Level Discovery (LLD) in detail in the [LLD chapter](../ch08-zabbix-lld/chapter.md).
+We cover Low Level Discovery (LLD) in detail in the [LLD chapter](../ch08-zabbix-lld/custom.md) in this book.
 You may want to read that chapter first in order to fully understand the
 patterns below.
 

@@ -236,7 +236,7 @@ SELinux label `zabbix_var_lib_t`, then you will need to correct this:
 
 ???+ tip
 
-    See [_Advanced security: SELinux_](../ch13-advanced-security/selinux-zabbix.md)
+    See [_Database storage and security: SELinux_](../ch13-advanced-security/selinux-zabbix.md)
     chapter for more details about SELinux and Zabbix.
 
 ???+ note "MariaDB/MySQL or PostgreSQL as database for Zabbix proxy"

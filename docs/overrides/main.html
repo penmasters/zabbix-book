@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% set promotion = config.extra.book_promotion %}
-{% set show_promotion = promotion and promotion.enabled and promotion.stores and page and page.file.src_uri != "print_page.md" %}
+{% set show_promotion = promotion and promotion.enabled and promotion.stores and page and not is_book_print and page.file.src_uri != "print_page.md" %}
 
 {% block announce %}
     {%- if show_promotion -%}
@@ -42,10 +42,31 @@
 
 {% block content %}
 
-{% if page.url_to_print_page %}
+{% if page.url_to_print_page and not is_book_print %}
     <a href="{{ page.url_to_print_page }}" title="Print Site" class="md-content__button md-icon">
         {% include ".icons/material/printer.svg" %}
     </a>
+{% endif %}
+
+{% if show_book_choices %}
+    <nav class="book-choices" aria-label="Choose a book">
+        {% for book in config.extra.books %}
+            <a class="book-choice book-choice--{{ book.id }}" href="{{ book.url | url }}">
+                <span class="book-choice__number">Book {{ book.number }}</span>
+                <span class="book-choice__series">The Zabbix Book: {{ config.extra.book_edition | e }}:</span>
+                <strong class="book-choice__title">{{ book.title | e }}</strong>
+                <span class="book-choice__description">{{ book.description | e }}</span>
+                <span class="book-choice__action">Explore {{ book.title | e }} <span aria-hidden="true">→</span></span>
+            </a>
+        {% endfor %}
+    </nav>
+{% elif current_book and not is_book_print %}
+    <div class="book-location">
+        <a href="{{ current_book.url | url }}">
+            <span class="book-number">Book {{ current_book.number }}</span>
+            {{ current_book.full_title | e }}
+        </a>
+    </div>
 {% endif %}
 
 {{ super() }}

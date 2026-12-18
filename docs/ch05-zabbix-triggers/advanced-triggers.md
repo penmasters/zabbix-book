@@ -7,9 +7,9 @@ tags: [expert]
 
 # Advanced triggers
 
-You have just learned in the previous chapter what a trigger in Zabbix is and
-how to create one. Now we will go deeper and learn how to create triggers with
-some more complexity in mind.
+The [Triggers](triggers.md) section in *The Zabbix Book: Fundamentals* explains
+what a trigger in Zabbix is and how to create one. Now we will go deeper and
+learn how to create triggers with some more complexity in mind.
 
 So a trigger, in its most simple definition or use cases, is a threshold. It is
 as simple as some metric hitting a limit and our trigger catches it. Take as an

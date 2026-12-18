@@ -170,8 +170,10 @@ the book.
 
 ## Subject index
 
-The subject index is generated from `index/en.yml`. Do not edit
-`docs/subject-index.md` directly.
+The two subject indexes are generated from `index/en.yml`, using the topic
+allocation in the `nav` section of `mkdocs.yml`. Do not edit
+`docs/subject-index-fundamentals.md`, `docs/subject-index-advanced.md`, or the
+index selection page at `docs/subject-index.md` directly.
 
 Index concepts and useful tasks rather than every occurrence of a word. Prefer
 the section where a concept is explained, configured, or troubleshot. Use a
@@ -190,6 +192,36 @@ python3 tools/build_subject_index.py --check
 
 The validation rejects missing pages, missing heading anchors, duplicate terms,
 undefined cross-references, and stale generated output.
+
+## The two books
+
+`mkdocs.yml` declares the contents of Book 1 — Fundamentals and Book 2 —
+Advanced under `nav`. The small book metadata lives under `extra.books`.
+Chapter headings can appear in both books, but each topic must appear in exactly
+one. Keep existing topic filenames so that published links continue
+to work. Add every new chapter section to one book; the build rejects duplicate
+or unassigned topics.
+
+The `extra.book_edition` value in `mkdocs.yml` controls both book titles. It
+remains `X.X LTS` during development and is set to the intended LTS version when
+preparing a release.
+It is independent of the advertisement for the existing 8.0 paperback.
+
+Each book overview includes its contents, subject index, and a link to its own
+print version. Cross-book references in print link to the topic on the website;
+they do not repeat it in the other book.
+
+In chapter text, refer to *The Zabbix Book: Fundamentals* and
+*The Zabbix Book: Advanced* by title. Keep these references in the Markdown
+source so that they also appear in the printed books.
+
+To preview the development changes alongside the unchanged published edition:
+
+```bash
+python3 tools/build_subject_index.py --check
+python3 tools/build_versioned_site.py --current-version main --output .build/site
+python3 tools/validate_versioned_site.py .build/site
+```
 
 ## reference
 

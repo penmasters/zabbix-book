@@ -76,10 +76,10 @@ configuration, but also for troubleshooting and performance tuning.
 
 ---
 
-## Item types covered in this chapter
+## Item types covered in the two books {#item-types-covered-in-this-chapter}
 
 Zabbix supports a large number of item types, each designed for a different
-collection method or protocol. In this chapter we try to cover all of them,
+collection method or protocol. Across the two books we try to cover all of them,
 starting from the simplest and progressing to the more specialised item types.
 
 The following sections group item types by how they collect data and where the

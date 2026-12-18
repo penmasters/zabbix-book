@@ -163,8 +163,9 @@ more realistic representation of a production environment. For our setup, we'll
 use a new virtual machine running either Rocky Linux, openSUSE, or Ubuntu. This machine will
 serve as our JMX-enabled target, and we'll install and configure Tomcat on it for
 this purpose.
-First, prepare the new VM as outlined in the [Preparing the system for Zabbix section](../ch00-getting-started/preparation.md),
-then continue with the following steps to set up Tomcat and enable JMX monitoring.
+First, prepare the new VM as outlined in the [Preparing the system for Zabbix](../ch00-getting-started/preparation.md)
+section of *The Zabbix Book: Fundamentals*, then continue with the following
+steps to set up Tomcat and enable JMX monitoring.
 
 ???+ info "Set up Tomcat"
 

@@ -216,13 +216,14 @@ be installed.
 
 ## What this chapter covers
 
-This chapter starts with a practical proxy setup: installing the proxy package,
-configuring the connection to the Zabbix server, and adding the proxy to the
-frontend.
+*The Zabbix Book: Fundamentals* starts with a practical proxy setup: installing
+the proxy package, configuring the connection to the Zabbix server, and adding
+the proxy to the frontend.
 
-From there the chapter covers the internal mechanics of proxy operation, how to
-choose between active and passive mode, and how to configure and use proxy groups
-for automatic host distribution and high availability at the proxy layer.
+It also covers the internal mechanics of proxy operation and how to choose
+between active and passive mode. This chapter covers how to configure and use
+proxy groups for automatic host distribution and high availability at the proxy
+layer.
 
 It then covers deploying that same proxy as a Podman container managed
 by Quadlet, including how to write the `.container` definition file and configure

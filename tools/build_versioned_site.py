@@ -234,11 +234,18 @@ def main() -> int:
         action="store_true",
         help="Use the current files for every version; intended only for local preview.",
     )
+    parser.add_argument(
+        "--current-version", action="append", default=[], metavar="ID",
+        help="Preview current files for this version only; build other versions from their branches.",
+    )
     args = parser.parse_args()
 
     repository = args.repository.resolve()
     metadata_path = args.metadata if args.metadata.is_absolute() else repository / args.metadata
     metadata = load_metadata(metadata_path.resolve())
+    unknown = set(args.current_version) - {version["id"] for version in metadata["versions"]}
+    if unknown:
+        parser.error(f"unknown current version: {', '.join(sorted(unknown))}")
     output = args.output.resolve()
     if ".build" not in output.parts:
         parser.error("--output must be inside a .build directory")
@@ -257,7 +264,7 @@ def main() -> int:
             continue
         source = (
             repository
-            if args.use_current_checkout
+            if args.use_current_checkout or version["id"] in args.current_version
             else materialize(repository, str(version["branch"]), source_root / str(version["id"]))
         )
         build(source=source, version=version, destination=output / version["path"], base_url=base_url)
