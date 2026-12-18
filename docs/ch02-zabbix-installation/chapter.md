@@ -7,7 +7,7 @@ setup**, focusing on creating a secure and efficient user management system.
 
 We'll walk through setting up **internal authentication** with best practices for
 security, including **dual-factor authentication**. For those needing advanced integration,
-we'll explore options like **SAML, LDAP**, and other external authentication methods.
+Book 2 — Advanced explores options like **SAML, LDAP**, and other external authentication methods.
 
 This chapter strikes a balance between a straightforward overview “this is the frontend”
 and a more in depth look at the **advanced choices** you can make to enhance your system's

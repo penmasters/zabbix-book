@@ -25,7 +25,7 @@ For this setup, you will need a virtual machine (VM) with Podman installed to
 deploy the Zabbix proxy container. This container will then be configured to
 communicate with your Zabbix server.
 
-Refer to the [_Preparing the system for Zabbix_](../ch00-getting-started/preparation.md#preparing-the-system-for-running-containers-using-podman) 
+Refer to the [Book 1 — _Preparing the system for Zabbix_](../ch00-getting-started/preparation.md#preparing-the-system-for-running-containers-using-podman)
 chapter for instructions on preparing your system for running containers using Podman.
 
 ---

@@ -21,7 +21,7 @@ scheduled reports, but there are plans to expand its functionality in future
 releases of Zabbix.
 
 The actual usage of the Zabbix web service to generate reports is covered in the
-[_Scheduled reports_](../ch11-zabbix-visualisation/built-in-reports.md) chapter.
+[Book 1 — _Scheduled reports_](../ch11-zabbix-visualisation/built-in-reports.md) chapter.
 
 ![zabbix-web-service-overview](ch03.17-web-services-component.png){ align=center }
 
@@ -52,7 +52,7 @@ Google Chrome or Chromium.
     start on such distributions.
 
 The system you choose to install the Zabbix web service on should meet the
-requirements as outlined in the [_Getting Started: Requirements_](../ch00-getting-started/Requirements.md)
+requirements as outlined in the [Book 1 — _Getting Started: Requirements_](../ch00-getting-started/Requirements.md)
 chapter and should have sufficient resources to run a headless browser. 
 The exact resource requirements will depend on the number of reports you plan to
 generate and the complexity of those reports. As a general guideline, we 
@@ -85,13 +85,13 @@ in the chapter, starting with the package installation.
 As with other Zabbix components, the Zabbix web service can be installed on the
 same system as the Zabbix server, proxy or frontend, or on a separate system. 
 If you choose to install it on a separate system, ensure that the system meets
-the requirements as outlined in the [_Getting Started: Requirements_](../ch00-getting-started/Requirements.md).
+the requirements as outlined in the [Book 1 — _Getting Started: Requirements_](../ch00-getting-started/Requirements.md).
 
 ---
 
 ### Installing the Zabbix web service package
 
-Before we can install the Zabbix web service package, we need to prepare the server for Zabbix installation as outlined in the [_Preparing the server for Zabbix_](../ch00-getting-started/preparation.md) chapters.
+Before we can install the Zabbix web service package, we need to prepare the server for Zabbix installation as outlined in the [Book 1 — _Preparing the server for Zabbix_](../ch00-getting-started/preparation.md) chapters.
 
 When the system is ready and knows where to find the Zabbix software packages, we
 can proceed with the installation of the Zabbix web service package. The package
@@ -207,7 +207,7 @@ container image already includes one. This reduces the number of extra packages
 you need to install on your system.
 
 Before we can install and run the Zabbix web service container, we need to prepare
-the system for running containers as outlined in the [_Getting Started: Preparation_](../ch00-getting-started/preparation.md#configure-podman-for-user-based-container-management)
+the system for running containers as outlined in the [Book 1 — _Getting Started: Preparation_](../ch00-getting-started/preparation.md#configure-podman-for-user-based-container-management)
 chapter.
 
 Once the system is ready for running containers, we can proceed with creating
@@ -373,7 +373,7 @@ firewall allows incoming connections on the new port.
 Finally, we need to configure the Zabbix server to use the Zabbix web service
 for generating scheduled reports. This is done by editing the Zabbix server
 configuration. If you followed the instructions for using separate config files
-in `/etc/zabbix/zabbix_server.d` in the [_Installing the Zabbix server_](../ch01-zabbix-components/zabbix-server.md) chapter, you can do this by
+in `/etc/zabbix/zabbix_server.d` in the [Book 1 — _Installing the Zabbix server_](../ch01-zabbix-components/zabbix-server.md) chapter, you can do this by
 creating or editing the `/etc/zabbix/zabbix_server.d/web_service.conf` file.
 
 !!! info "Edit zabbix_server.d/web_service.conf"

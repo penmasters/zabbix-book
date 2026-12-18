@@ -155,7 +155,7 @@ retain for decommissioned entities.
 
 ## What this part of the book covers
 
-The following chapters work through each category of LLD in detail.
+The practical LLD sections in Book 2 — Advanced work through each category of LLD in detail.
 
 **Custom LLD** covers writing your own discovery scripts, structuring the JSON
 output correctly, and using the results to monitor application-specific entities

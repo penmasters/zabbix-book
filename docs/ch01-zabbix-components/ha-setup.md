@@ -50,7 +50,7 @@ respective IP addresses for your convenience :
 
 ## Installing the Database
 
-Refer to the [_Zabbix components: Database_](database.md) chapter for detailed
+Refer to the [Book 1 — _Zabbix components: Database_](database.md) chapter for detailed
 instructions on setting up the database. That chapter provides step-by-step guidance
 on installing either a PostgreSQL or MariaDB database on a dedicated node running
 Ubuntu, SUSE, or Rocky Linux. The same installation steps apply when configuring the
@@ -66,8 +66,8 @@ a single Zabbix server, there are additional configuration steps required to
 enable HA (High Availability).
 
 Start by preparing the systems for- and installing Zabbix server on all systems 
-by following the steps in the [_Preparing the server for Zabbix_](preparation.md) and
-[_Installing Zabbix server_](zabbix-server.md) sections of the _Zabbix components_
+by following the steps in the [Book 1 — _Preparing the server for Zabbix_](../ch00-getting-started/preparation.md) and
+[Book 1 — _Installing Zabbix server_](zabbix-server.md) sections of the _Zabbix components_
 chapter. 
 
 Do note that:
@@ -376,7 +376,7 @@ This ends the configuration of Keepalived. We can now continue adapting the fron
 ### Install and configure the frontend
 
 Install the Zabbix frontend on all Zabbix servers, part of the cluster by
-following the steps outlined in the [_Installing the frontend_](zabbix-frontend.md) section.
+following the steps outlined in the [Book 1 — _Installing the frontend_](zabbix-frontend.md) section.
 
 ???+ warning
 

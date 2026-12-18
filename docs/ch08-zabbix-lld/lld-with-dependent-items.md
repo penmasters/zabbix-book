@@ -27,7 +27,7 @@ Let’s get started!
 
 ???+ note
     For this chapter we start with a working system with a passive Zabbix agent.
-    You can always refer to Chapter 01 if you would like to know how to set up Zabbix.
+    You can always refer to [Book 1 — Zabbix components and installation](../ch01-zabbix-components/chapter.md) if you would like to know how to set up Zabbix.
     It can be a good start to have a look at our previous topic `Custom LLD` to get
     a better understanding of how LLD works.
 

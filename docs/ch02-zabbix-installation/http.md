@@ -113,7 +113,7 @@ to actually perform basic authentication, using this file.
 ### Configure authentication file on Nginx
 
 Find `location / {` block in Nginx configuration file that defines your Zabbix
-WebUI (if you followed the installation steps as described in earlier chapters,
+WebUI (if you followed the installation steps as described in Book 1 — Fundamentals,
 this should be in `/etc/nginx/conf.d/zabbix.conf`) and add these two lines:
 
 !!! info

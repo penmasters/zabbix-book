@@ -170,7 +170,9 @@ the book.
 
 ## Subject index
 
-The subject index is generated from `index/en.yml`. Do not edit
+The two subject indexes are generated from `index/en.yml`, using the topic
+allocation in `config/books.yml`. Do not edit `docs/subject-index-fundamentals.md`,
+`docs/subject-index-advanced.md`, or the compatibility directory at
 `docs/subject-index.md` directly.
 
 Index concepts and useful tasks rather than every occurrence of a word. Prefer
@@ -190,6 +192,30 @@ python3 tools/build_subject_index.py --check
 
 The validation rejects missing pages, missing heading anchors, duplicate terms,
 undefined cross-references, and stale generated output.
+
+## The two books
+
+`config/books.yml` declares the contents of Book 1 — Fundamentals and Book 2 —
+Advanced. Chapter headings can appear in both books, but each topic must appear
+in exactly one. Keep existing topic filenames so that published links continue
+to work. Add every new chapter section to one book; the build rejects duplicate
+or unassigned topics.
+
+The `edition` value controls both book titles. It remains `X.X LTS` during
+development and is set to the intended LTS version when preparing a release.
+It is independent of the advertisement for the existing 8.0 paperback.
+
+Each book overview includes its contents, subject index, and a link to its own
+print version. Cross-book references in print link to the topic on the website;
+they do not repeat it in the other book.
+
+To preview the development changes alongside the unchanged published edition:
+
+```bash
+python3 tools/build_subject_index.py --check
+python3 tools/build_versioned_site.py --current-version main --output .build/site
+python3 tools/validate_versioned_site.py .build/site
+```
 
 ## reference
 

@@ -18,7 +18,7 @@ and visualisation options without turning the chapter into an OpenTelemetry or
 Grafana installation guide.
 
 We assume a working ClickHouse instance. ClickHouse installation is covered in
-Chapter 13, Advanced setup and security.
+[Storing history data in ClickHouse](../ch13-advanced-security/storing-data-in-clickhousedb.md) in this book.
 
 ---
 

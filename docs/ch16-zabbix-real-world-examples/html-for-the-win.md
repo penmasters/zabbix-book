@@ -30,8 +30,8 @@ preferably, some CSS — because this is how you can incorporate this way of
 displaying data into your dashboards extremely smoothly.
 
 All of the examples below will be based on `UserParameter` functionality. By
-now, you should already know how to create one; if not — go to Chapter 09:
-Extending Zabbix -> User Parameters. However, this is not the only way to form
+now, you should already know how to create one; if not — go to
+[Book 1 — Extending Zabbix: User Parameters](../ch09-zabbix-extending/user-parameters.md). However, this is not the only way to form
 it — you could also use `zabbix_sender` to update the item or possibly even do it
 with some JavaScript preprocessing. The main idea is to have an item which stores
 some meaningful HTML code, how you achieve it — doesn't matter that much.
