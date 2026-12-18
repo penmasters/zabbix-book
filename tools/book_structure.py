@@ -63,14 +63,17 @@ def load_books(root: Path = ROOT, config=None) -> dict:
                 raise ValueError("Every chapter must have a numbered heading")
             label, contents = next(iter(chapter.items()))
             match = re.fullmatch(r"Chapter (\d{2}) : .+", label)
-            if not match:
-                raise ValueError(f"Chapter heading is not numbered: {label}")
-            if match[1] == "00":
+            if label == "Getting started":
+                number = "00"
                 if getting_started is not None and contents != getting_started:
                     raise ValueError("Getting started must use the same contents in both books")
                 getting_started = contents
+            elif match and match[1] != "00":
+                number = match[1]
+            else:
+                raise ValueError(f"Chapter numbering must start at 01: {label}")
             for page in nav_pages(contents):
-                if not page.startswith(f"ch{match[1]}-"):
+                if not page.startswith(f"ch{number}-"):
                     raise ValueError(f"Topic does not match chapter/figure number: {label}: {page}")
                 if page in seen:
                     raise ValueError(f"Topic occurs more than once in {book['label']}: {page}")

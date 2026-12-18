@@ -20,7 +20,7 @@ nav:
   - Supporters and contributors: Supporters-Contributors.md
   - 'The Zabbix Book: Fundamentals':
       - Overview: fundamentals.md
-      - 'Chapter 00 : Getting started': &getting_started
+      - Getting started: &getting_started
           - Initial steps: ch00-getting-started/initial-steps.md
           - System Requirements: ch00-getting-started/Requirements.md
           - ch00-getting-started/preparation.md
@@ -105,7 +105,7 @@ nav:
       - Subject index: subject-index-fundamentals.md
   - 'The Zabbix Book: Advanced':
       - Overview: advanced.md
-      - 'Chapter 00 : Getting started': *getting_started
+      - Getting started: *getting_started
       - 'Chapter 01 : Zabbix components and installation':
           - HA Setup: ch01-zabbix-components/ha-setup.md
       - 'Chapter 02 : Zabbix Frontend':

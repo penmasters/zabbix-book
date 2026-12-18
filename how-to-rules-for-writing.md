@@ -199,11 +199,11 @@ undefined cross-references, and stale generated output.
 *The Zabbix Book: Advanced* under `nav`. The small book metadata lives under
 `extra.books`.
 
-Every chapter has a numbered heading. Keep the existing chapter and figure
+Numbered chapters start at Chapter 01. Keep the existing chapter and figure
 numbers, and keep each topic under its matching chapter number. Keep existing
 topic filenames so that published links continue to work.
 
-Getting started is Chapter 00 in both books and uses the same Markdown pages.
+Getting started is unnumbered in both books and uses the same Markdown pages.
 Its navigation list is shared through the `getting_started` YAML anchor. All
 other topics must appear in exactly one book. Add every new chapter section to
 one book; the build rejects duplicate or unassigned topics.

@@ -86,7 +86,7 @@ def on_nav(nav, config, files):
     nav.pages = list({page.file.src_uri: page for page in nav.pages}.values())
     shared = [page for page in nav.pages if len(books_for_page(page.file.src_uri, config)) > 1]
     if shared:
-        chapter = Section("Chapter 00 : Getting started", shared)
+        chapter = Section("Getting started", shared)
         for page in shared:
             # A shared page has a neutral breadcrumb and links to both books.
             page.parent = chapter

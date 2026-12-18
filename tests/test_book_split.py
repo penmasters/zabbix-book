@@ -101,10 +101,13 @@ class BookSplitTests(unittest.TestCase):
                           for ch in advanced["chapters"] if "Chapter 04 : Collecting data" in ch)
         self.assertIn("ch04-zabbix-collecting-data/telemetry.md", collection)
         for book in books:
-            for chapter in book["chapters"]:
+            self.assertEqual(next(iter(book["chapters"][0])), "Getting started")
+            self.assertTrue(next(iter(book["chapters"][1])).startswith("Chapter 01 : "))
+            for chapter in book["chapters"][1:]:
                 label, contents = next(iter(chapter.items()))
                 self.assertRegex(label, r"^Chapter [0-9]{2} : ")
                 number = label.split()[1]
+                self.assertNotEqual(number, "00")
                 self.assertTrue(all(page.startswith(f"ch{number}-") for page in nav_pages(contents)))
 
     def test_other_topics_cannot_be_shared(self):
