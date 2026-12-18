@@ -149,6 +149,7 @@ theme:
   icon:
     logo: material/library
   features:
+    - announce.dismiss
     - content.tags
     #    - content.code.select #seems to be not working for some reason
     #    - navigation.tabs #add navigation to the top
@@ -181,8 +182,34 @@ theme:
 extra_css:
   - stylesheets/extra.css
   - stylesheets/linewrap.css
+  - stylesheets/book-promotion.css
 
 extra:
+  book_promotion:
+    enabled: true
+    campaign: zabbix-book-8.0-lts
+    title: The Zabbix Book 8.0 LTS
+    banner: The paperback edition is available on Amazon.
+    description: Get the paperback edition and support the free online book. Choose your Amazon store below.
+    cover: assets/zabbix-book-8.0-cover.jpg
+    delay_seconds: 15
+    repeat_hours: 24
+    dismissal_days: 7
+    stores:
+      United States: https://www.amazon.com/dp/9083826503
+      Australia: https://www.amazon.com.au/dp/9083826503
+      Belgium: https://www.amazon.com.be/dp/9083826503
+      Canada: https://www.amazon.ca/dp/9083826503
+      France: https://www.amazon.fr/dp/9083826503
+      Germany: https://www.amazon.de/dp/9083826503
+      Ireland: https://www.amazon.ie/dp/9083826503
+      Italy: https://www.amazon.it/dp/9083826503
+      Japan: https://www.amazon.co.jp/dp/9083826503
+      Netherlands: https://www.amazon.nl/dp/9083826503
+      Poland: https://www.amazon.pl/dp/9083826503
+      Spain: https://www.amazon.es/dp/9083826503
+      Sweden: https://www.amazon.se/dp/9083826503
+      United Kingdom: https://www.amazon.co.uk/dp/9083826503
   version_manifest:
     !ENV [
       ZABBIX_BOOK_VERSION_MANIFEST,
