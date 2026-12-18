@@ -1,5 +1,24 @@
 {% extends "base.html" %}
 
+{% set promotion = config.extra.book_promotion %}
+{% set show_promotion = promotion and promotion.enabled and promotion.stores and page and page.file.src_uri != "print_page.md" %}
+
+{% block announce %}
+    {%- if show_promotion -%}
+        <span lang="en" class="book-promotion-announcement">
+            <strong>{{ promotion.title | e }}</strong> · {{ promotion.banner | e }}
+            <a href="{{ (promotion.stores.values() | first) | e }}" data-book-promotion-trigger>View on Amazon</a>
+        </span>
+    {%- endif -%}
+{% endblock %}
+
+{% block footer %}
+    {{ super() }}
+    {% if show_promotion %}
+        {% include "partials/book-promotion.html" %}
+    {% endif %}
+{% endblock %}
+
 {# Add this new block for LinkedIn / social meta tags #}
 {% block extrahead %}
     {{ super() }}
@@ -51,4 +70,7 @@
         src="{{ 'javascripts/version-selector.js' | url }}"
         data-version-manifest="{{ config.extra.version_manifest | e }}">
     </script>
+    {% if show_promotion %}
+        <script src="{{ 'javascripts/book-promotion.js' | url }}"></script>
+    {% endif %}
 {% endblock %}
