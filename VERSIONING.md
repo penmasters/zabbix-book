@@ -94,6 +94,11 @@ Verify `/main/`, `/8.0/en/`, every enabled language path, selector labels,
 search, navigation, images, styles, and representative links. The workflow
 requires every `website: true` branch; it ignores hidden entries.
 
+Pushes to translation branches run a separate build for that locale, including
+English fallback, regardless of its `website` setting. The Pages workflow runs
+from the English branches. Once a translation is enabled, subsequent changes
+appear on the next Pages deployment from an approved branch.
+
 ## Enable or add a language
 
 For an existing translation branch, change its metadata entry from
@@ -117,9 +122,10 @@ For a new locale, first add an entry to `.github/docs-versions.yml` with
     published_tag: v8.0-1-fr.1
 ```
 
-Create `translation/8.0/<locale>` from `v8.0-1`, push it without force, and add
-`docs/<locale>/`. Untranslated pages fall back to English. No Python,
-JavaScript, validator, or workflow change is required.
+Create `translation/8.0/<locale>` from `v8.0-1` and add `docs/<locale>/`. Copy the
+locale's metadata entry and the current workflows and translation build check
+from `main` to the new branch before pushing it without force. Untranslated
+pages fall back to English.
 
 Create `v8.0-1-<locale>.1` only after editorial sign-off for that language. The
 final `.1` is the first translated publication based on English `v8.0-1`; later
