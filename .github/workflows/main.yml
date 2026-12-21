@@ -5,7 +5,6 @@ on:
     branches:
       - main
       - "release/**"
-      - "translation/**"
   workflow_dispatch:
 
 permissions:
@@ -19,6 +18,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/release/')
     runs-on: ubuntu-latest
     steps:
       - name: Check out build controller
