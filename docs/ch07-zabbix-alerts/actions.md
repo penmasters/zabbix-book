@@ -191,7 +191,7 @@ to `PROBLEM`, and they are the foundation of any meaningful alerting setup.
 
 | Condition type | Notes |
 |---|---|
-| Host group | Matches the host's direct group membership (nested groups are not automatically included) |
+| Host group | Matches the host's direct group membership (nested groups are automatically included) |
 | Host | Exact host match |
 | Trigger | Exact trigger match |
 | Trigger name | String match on the trigger display name |
